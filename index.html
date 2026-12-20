@@ -25,6 +25,9 @@ header .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);ga
 h1{font-size:clamp(34px,5.2vw,52px);line-height:1.05;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}
 header p{margin:0;max-width:62ch}
 .by{font:500 15px/1.4 Archivo,sans-serif;opacity:.9;margin-bottom:14px}
+.up{display:inline-block;font:600 15px/1.4 Archivo,sans-serif;color:#fff;opacity:.9;text-decoration:none;margin-bottom:12px;padding-block:6px}
+.up:hover{opacity:1;text-decoration:underline}
+.up:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .prog{font:600 15px/1.4 Archivo,sans-serif}
 .bar{height:10px;background:rgba(255,255,255,.28);border-radius:5px;margin-top:8px;overflow:hidden}
 .bar i{display:block;height:100%;background:#fff;width:0;transition:width .3s}
@@ -106,6 +109,7 @@ footer a{color:var(--ink)}
 <header class="band">
  <div class="wrap">
   <div>
+   <a class="up" href="/reading/">← Reading lists</a>
    <h1>An intro to critical theory</h1>
    <div class="by">A reading list · 62 texts · 13 sections</div>
    <p>From Marx, Nietzsche and Freud to Žižek, Fisher and Berlant, in an order meant for a first read: two maps of the field, the masters of suspicion, signs and structure, Marxism meeting psychoanalysis, then power, gender, race and the postmodern. It ends with theory turning its suspicion on itself. Each text comes with a line on why to read it and where to start.</p>
