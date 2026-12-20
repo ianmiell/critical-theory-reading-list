@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>An intro to critical theory</title>
+<meta name="claude:search" content="A reading list of 62 texts of critical theory, from Marx, Nietzsche and Freud through structuralism, the Frankfurt School, Lacan, Barthes, Derrida, Foucault, feminist, queer and postcolonial theory to Žižek, Eagleton, Fisher and Berlant, in an order meant for a first read. An interactive map places each text by year and joins it to the earlier texts it takes up, with bigger circles for the most taken-up. Readers can tick off what they have read, search the list and see what each text draws on. Like an annotated syllabus or a citation map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#131211);--ink:light-dark(#151413,#ecebe6);--mute:light-dark(#5d5a55,#a6a39c);
+--line:light-dark(#e2e0da,#2d2b28);--band:light-dark(#f5f4f0,#1b1a18);--red:light-dark(#d4261c,#ff5b4a);
+--hd:light-dark(#d4261c,#9e1c14);--tint:light-dark(#fbe9e7,#2a1614)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,summary,button,input,label,.sans{font-family:Archivo,"Helvetica Neue",Arial,sans-serif}
+.band{padding-block:clamp(24px,4vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--hd);color:#fff}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+h1{font-size:clamp(34px,5.2vw,52px);line-height:1.05;font-weight:800;margin:0 0 10px;letter-spacing:-.01em}
+header p{margin:0;max-width:62ch}
+.by{font:500 15px/1.4 Archivo,sans-serif;opacity:.9;margin-bottom:14px}
+.prog{font:600 15px/1.4 Archivo,sans-serif}
+.bar{height:10px;background:rgba(255,255,255,.28);border-radius:5px;margin-top:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:#fff;width:0;transition:width .3s}
+@media(max-width:760px){header .wrap{grid-template-columns:minmax(0,1fr)}}
+#map{padding-top:20px;padding-bottom:12px}
+.mh{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;margin-bottom:10px;font-size:15px;color:var(--mute)}
+.mh span{font-family:Archivo,sans-serif}
+.tog{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:8px;font:600 15px Archivo,sans-serif;cursor:pointer;color:var(--ink)}
+.tog input{width:18px;height:18px;accent-color:var(--red);margin:0}
+.frame{border:1.5px solid var(--ink);border-radius:10px;background:var(--bg);overflow:hidden}
+svg#g{display:block;width:100%}
+#g .bd{fill:var(--band)}
+#g .sl{font:600 13px Archivo,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px}
+#g .bd.alt+.sl{stroke:var(--band)}
+#g path.e{fill:none;stroke:var(--ink);stroke-opacity:.09;stroke-width:1}
+#g path.e.on{stroke:var(--red);stroke-opacity:.85;stroke-width:1.6}
+#g.f path.e:not(.on){stroke-opacity:.035}
+#g circle{fill:var(--red);fill-opacity:.85;stroke:var(--bg);stroke-width:1.5;cursor:pointer;transition:fill-opacity .15s}
+#g circle.rd{fill:var(--ink)}
+#g.f circle:not(.on){fill-opacity:.18}
+#g circle.me{stroke:var(--ink);stroke-width:3;fill-opacity:1}
+#g circle.qo{fill-opacity:.08!important}
+#g .nl{font:600 13px Archivo,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;pointer-events:none}
+#g .ax{font:500 13px Archivo,sans-serif;fill:var(--mute)}
+#g .tk{stroke:var(--line)}
+#g .brk{stroke:var(--red);stroke-width:1.5}
+#pn{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:18px 36px;margin-top:16px;padding:20px clamp(16px,2.4vw,28px);background:var(--tint);border-radius:10px}
+#pn h2{font-size:clamp(22px,2.6vw,28px);line-height:1.15;margin:4px 0 4px}
+#pn .k{font:600 14px Archivo,sans-serif;color:var(--red)}
+#pn .au{font:500 16px Archivo,sans-serif;color:var(--mute);margin-bottom:10px}
+#pn p{margin:0 0 12px}
+#pn h3{font-size:15px;margin:0 0 6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.chip{font:500 14px/1.2 Archivo,sans-serif;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:999px;padding:9px 12px;min-height:40px;cursor:pointer}
+.chip:hover{border-color:var(--red)}
+.none{font-size:15px;color:var(--mute);margin:0 0 14px}
+.acts{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{font:600 15px Archivo,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer}
+.ck{display:inline-flex;gap:8px;align-items:center;min-height:44px;font:600 15px Archivo,sans-serif;cursor:pointer}
+.ck input{width:20px;height:20px;accent-color:var(--red)}
+@media(max-width:760px){#pn{grid-template-columns:minmax(0,1fr)}}
+#list .tools{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between;margin-bottom:14px}
+#list h2{font-size:clamp(26px,3.4vw,36px);line-height:1.05;margin:0}
+#q{font:16px Archivo,sans-serif;min-height:44px;padding:0 14px;border:1.5px solid var(--ink);border-radius:8px;background:var(--bg);color:var(--ink);width:min(340px,100%)}
+.tbl{border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
+.row{display:grid;grid-template-columns:44px minmax(0,2.3fr) 72px 44px 120px minmax(0,3fr);gap:0 14px;align-items:start;padding:12px 16px 12px 8px;border-top:1px solid var(--line)}
+.row.hd{font:600 14px Archivo,sans-serif;color:var(--mute);border-top:0;padding-block:10px;align-items:center}
+.row.hl{background:var(--tint)}
+.row input{width:20px;height:20px;margin:2px 0 0 12px;accent-color:var(--red);cursor:pointer}
+.ti{all:unset;font:600 16px/1.3 Archivo,sans-serif;cursor:pointer;color:var(--ink)}
+.ti:hover{color:var(--red)}
+.ti:focus-visible,.chip:focus-visible,.btn:focus-visible,summary:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.row .au{font:500 14px/1.35 Archivo,sans-serif;color:var(--mute);margin-top:2px}
+.yr,.st,.th{font:500 15px/1.4 Archivo,sans-serif}
+.st{color:var(--mute)}
+.why{margin:0;font-size:16px;line-height:1.5}
+.row.done .ti{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:2px}
+details{border-top:1.5px solid var(--ink)}
+summary{list-style:none;cursor:pointer;padding:14px 16px;font:600 17px Archivo,sans-serif;background:var(--band);display:flex;gap:10px;align-items:baseline;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"";width:8px;height:8px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg) translate(-2px,-2px);align-self:center;flex:none;transition:transform .15s}
+details:not([open]) summary::before{transform:rotate(-45deg)}
+summary small{font:500 14px Archivo,sans-serif;color:var(--mute)}
+.row.x,details.x{display:none}
+.mt{display:none}
+@media(max-width:820px){
+ .row{grid-template-columns:40px minmax(0,1fr);grid-template-areas:"c t" ". m" ". w";gap:4px 10px}
+ .row.hd{display:none}
+ .row input{grid-area:c;margin-left:8px}.row .tt{grid-area:t}.row .why{grid-area:w}
+ .yr,.st,.th{display:none}.mt{display:block;grid-area:m;font:500 14px Archivo,sans-serif;color:var(--red)}
+}
+footer{border-top:1.5px solid var(--ink);font-size:15px;color:var(--mute)}
+footer p{margin:0 0 8px;max-width:80ch}
+footer a{color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <div>
+   <h1>An intro to critical theory</h1>
+   <div class="by">A reading list · 62 texts · 13 sections</div>
+   <p>From Marx, Nietzsche and Freud to Žižek, Fisher and Berlant, in an order meant for a first read: two maps of the field, the masters of suspicion, signs and structure, Marxism meeting psychoanalysis, then power, gender, race and the postmodern. It ends with theory turning its suspicion on itself. Each text comes with a line on why to read it and where to start.</p>
+  </div>
+  <div>
+   <div class="prog" id="prog">0 of 62 read</div>
+   <div class="bar"><i id="pbar"></i></div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="map">
+ <div class="wrap">
+  <div class="mh">
+   <span id="ecount">Lines join each text to the earlier texts on this list it draws on or argues with. Bigger circles are taken up by more of them.</span>
+   <label class="tog" for="compress"><input type="checkbox" id="compress" checked> Compress years</label>
+  </div>
+  <div class="frame"><svg id="g" role="img" aria-label="Map of the 62 texts by year and section, with lines from each text to the earlier texts it takes up"></svg></div>
+  <div id="pn" aria-live="polite"></div>
+ </div>
+</section>
+
+<section class="band" id="list">
+ <div class="wrap">
+  <div class="tools">
+   <h2>The list</h2>
+   <input type="search" id="q" placeholder="Search titles, authors, themes" aria-label="Search the list">
+  </div>
+  <div class="tbl" id="tbl"></div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap">
+  <p>Years are first publication in the original language; essays are dated to their first appearance. A line means the later text explicitly takes up the earlier one, whether by building on it or attacking it. These links are an editor's judgement, not a citation count. Ticks are saved in this browser only.</p>
+  <p>Format after Papperoni's annotated reading lists, for example <a href="https://papperoni.com.br/lists/bf43c59c-3395-4251-9496-121226d4e573">An Intro to AI</a>.</p>
+ </div>
+</footer>
+
+<script>
+{
+const S=["Getting your bearings","The masters of suspicion","Sign and structure","Western Marxism and the Frankfurt School","Psychoanalysis after Freud","Ideology and culture","After structure","Power, discipline and desire","Feminism, gender and sexuality","Empire, race and the subaltern","Postmodernity and the spectacle","Žižek and the Lacanian left","Critique now"];
+const D=[
+{id:"eagleton-lt",s:0,t:"Literary Theory: An Introduction",a:"Terry Eagleton",y:1983,th:"Overview",w:"The best single map of the territory, and funny with it. Eagleton walks from phenomenology through structuralism and psychoanalysis, then asks what theory is for. Later editions add a useful afterword.",r:["saussure","jakobson","levistrauss","barthes-myth","barthes-death","barthes-sz","derrida-ssp","derrida-gram","freud-dreams","lacan-mirror","lacan-letter","althusser","foucault-dp"]},
+{id:"williams-key",s:0,t:"Keywords: A Vocabulary of Culture and Society",a:"Raymond Williams",y:1976,th:"Cultural studies",w:"Short histories of words like culture, ideology, nature and criticism. Dip in rather than read it straight through; it trains the habit of asking where a word's meaning came from.",r:[]},
+{id:"culler",s:0,t:"Literary Theory: A Very Short Introduction",a:"Jonathan Culler",y:1997,th:"Overview",w:"Organised by problem rather than school: literature, language, meaning, performativity, identity. A second map that covers what Eagleton's first edition could not.",r:["saussure","barthes-death","foucault-author","derrida-gram","foucault-hs","butler"]},
+
+{id:"marx-capital",s:1,t:"Capital, Volume I",a:"Karl Marx",y:1867,th:"Marxism",w:"Start with chapter 1, section 4, on the fetishism of the commodity. The idea that social relations show up as relations between things sits under half of what follows.",r:[]},
+{id:"nietzsche-gen",s:1,t:"On the Genealogy of Morality",a:"Friedrich Nietzsche",y:1887,th:"Genealogy",w:"Asks where our values came from and whose interests they served. Foucault's method borrows its name.",r:[]},
+{id:"freud-dreams",s:1,t:"The Interpretation of Dreams",a:"Sigmund Freud",y:1900,th:"Psychoanalysis",w:"Dreams as disguised wishes, worked over by condensation and displacement. Read chapters 2 to 4 and the dream-work in chapter 6: those two mechanisms return as metaphor and metonymy in Lacan.",r:[]},
+{id:"freud-uncanny",s:1,t:"The Uncanny",a:"Sigmund Freud",y:1919,th:"Psychoanalysis",w:"Why the familiar can turn frightening: the repressed coming back. Short, full of readings of fiction, and the most quoted Freud in literary studies.",r:["freud-dreams"]},
+{id:"freud-civ",s:1,t:"Civilization and Its Discontents",a:"Sigmund Freud",y:1930,th:"Psychoanalysis",w:"Civilisation demands that we give up instinct, and we pay in guilt. Behind Marcuse and every later argument about repression and society.",r:["freud-dreams"]},
+{id:"ricoeur",s:1,t:"Freud and Philosophy: An Essay on Interpretation",a:"Paul Ricoeur",y:1965,th:"Hermeneutics",w:"Where Marx, Nietzsche and Freud get called the masters of suspicion. Read only Book I, chapter 2, on interpretation as recovering meaning versus unmasking it. The list ends by coming back to this.",r:["marx-capital","nietzsche-gen","freud-dreams"]},
+
+{id:"saussure",s:2,t:"Course in General Linguistics",a:"Ferdinand de Saussure",y:1916,th:"Structuralism",w:"The sign is arbitrary, and meaning comes from difference, not from things. Put together by students from his lectures after his death; read the part on the nature of the linguistic sign.",r:[]},
+{id:"levistrauss",s:2,t:"The Structural Study of Myth",a:"Claude Lévi-Strauss",y:1955,th:"Structuralism",w:"Applies Saussure to myth, reading Oedipus as a grid of opposed units. Structuralism at its boldest, and the target of Derrida's 1966 lecture.",r:["saussure","freud-dreams"]},
+{id:"jakobson",s:2,t:"Two Aspects of Language and Two Types of Aphasic Disturbances",a:"Roman Jakobson",y:1956,th:"Structuralism",w:"Splits language into a metaphoric pole and a metonymic pole. Short, and Lacan builds his model of the unconscious on it.",r:["saussure","freud-dreams"]},
+{id:"barthes-myth",s:2,t:"Mythologies",a:"Roland Barthes",y:1957,th:"Semiotics",w:"Wrestling, soap powder and a magazine cover read as bourgeois myth. Read a handful of the short pieces, then the long closing essay, Myth Today, which sets out the method.",r:["saussure","marx-capital"]},
+
+{id:"lukacs",s:3,t:"History and Class Consciousness",a:"Georg Lukács",y:1923,th:"Marxism",w:"Widens commodity fetishism into reification, capitalism making everything look like a thing. Read the essay on reification and the consciousness of the proletariat.",r:["marx-capital"]},
+{id:"gramsci",s:3,t:"Selections from the Prison Notebooks",a:"Antonio Gramsci",y:1932,yd:"1929–35",th:"Marxism",w:"Hegemony: rule by consent as much as by force. Written in a fascist prison and fragmentary, then borrowed by cultural studies, Said, and Laclau and Mouffe.",r:["marx-capital","lukacs"]},
+{id:"benjamin-work",s:3,t:"The Work of Art in the Age of Mechanical Reproduction",a:"Walter Benjamin",y:1935,th:"Frankfurt School",w:"Reproduction strips art of its aura, with political consequences either way. Still the starting point for writing about media.",r:["marx-capital"]},
+{id:"benjamin-theses",s:3,t:"Theses on the Philosophy of History",a:"Walter Benjamin",y:1940,th:"Frankfurt School",w:"Short theses against the idea of progress, including the angel of history. His last text; the eighth thesis, on the state of emergency as the rule, is where Agamben starts.",r:["marx-capital"]},
+{id:"dialectic",s:3,t:"Dialectic of Enlightenment",a:"Max Horkheimer, Theodor W. Adorno",y:1944,th:"Frankfurt School",w:"Reason turns into domination, and the culture industry sells mass deception. Read the culture industry chapter first, then the opening essay.",r:["marx-capital","nietzsche-gen","lukacs","freud-civ"]},
+{id:"marcuse",s:3,t:"One-Dimensional Man",a:"Herbert Marcuse",y:1964,th:"Frankfurt School",w:"How affluent societies absorb opposition by satisfying false needs. The New Left's handbook, and the plainest way into Frankfurt School thinking.",r:["marx-capital","freud-civ","dialectic"]},
+
+{id:"lacan-mirror",s:4,t:"The Mirror Stage as Formative of the Function of the I",a:"Jacques Lacan",y:1949,th:"Psychoanalysis",w:"The infant sees itself in a mirror, and the ego is born as an image and a misrecognition. A few pages that reach film theory, Althusser and Fanon.",r:["freud-dreams"]},
+{id:"lacan-letter",s:4,t:"The Instance of the Letter in the Unconscious",a:"Jacques Lacan",y:1957,th:"Psychoanalysis",w:"The unconscious structured like a language: Freud's condensation and displacement recast as Jakobson's metaphor and metonymy. Hard going; read it alongside a guide such as Bruce Fink's.",r:["freud-dreams","saussure","jakobson"]},
+{id:"kristeva",s:4,t:"Powers of Horror: An Essay on Abjection",a:"Julia Kristeva",y:1980,th:"Psychoanalysis",w:"The abject is what we expel to become a self: waste, the corpse, the maternal body. Much used in feminist theory and the study of horror.",r:["freud-dreams","lacan-mirror"]},
+
+{id:"althusser",s:5,t:"Ideology and Ideological State Apparatuses",a:"Louis Althusser",y:1970,th:"Marxism",w:"Ideology hails us as subjects, like a policeman calling out to someone in the street. Joins Marx to Lacan, and is where most talk of subject positions comes from.",r:["marx-capital","gramsci","lacan-mirror","freud-dreams"]},
+{id:"hall",s:5,t:"Encoding/Decoding",a:"Stuart Hall",y:1973,th:"Cultural studies",w:"Viewers can read a television message the dominant way, a negotiated way, or against the grain. A founding text of British cultural studies, short and clear.",r:["marx-capital","gramsci","althusser","barthes-myth"]},
+{id:"williams-mal",s:5,t:"Marxism and Literature",a:"Raymond Williams",y:1977,th:"Cultural studies",w:"Culture as lived and material: the dominant, the residual and the emergent, and structures of feeling. Williams arguing with Lukács and Althusser on his own terms.",r:["marx-capital","lukacs","gramsci","althusser"]},
+{id:"eagleton-ideology",s:5,t:"Ideology: An Introduction",a:"Terry Eagleton",y:1991,th:"Marxism",w:"Opens with sixteen meanings of the word, then traces the concept from Marx to Žižek. Read it last in this section, as a review.",r:["marx-capital","lukacs","gramsci","dialectic","althusser","nietzsche-gen","zizek-sublime"]},
+
+{id:"derrida-ssp",s:6,t:"Structure, Sign, and Play in the Discourse of the Human Sciences",a:"Jacques Derrida",y:1966,th:"Deconstruction",w:"A lecture at a 1966 conference on structuralism that took structuralism apart in front of its stars. The shortest way into Derrida.",r:["levistrauss","saussure","nietzsche-gen","freud-dreams"]},
+{id:"barthes-death",s:6,t:"The Death of the Author",a:"Roland Barthes",y:1967,th:"Post-structuralism",w:"Meaning lives in the reader, not in the author's intentions. A few pages that every literature student meets.",r:["saussure"]},
+{id:"derrida-gram",s:6,t:"Of Grammatology",a:"Jacques Derrida",y:1967,th:"Deconstruction",w:"Western thought puts speech above writing; Derrida reads Saussure, Lévi-Strauss and Rousseau to show that hierarchy undoing itself. Spivak's translator's preface is a good way in.",r:["saussure","levistrauss"]},
+{id:"barthes-sz",s:6,t:"S/Z",a:"Roland Barthes",y:1970,th:"Post-structuralism",w:"A Balzac novella cut into 561 fragments and read through five codes. Shows the difference between readerly and writerly texts in action.",r:["barthes-death"]},
+
+{id:"foucault-author",s:7,t:"What Is an Author?",a:"Michel Foucault",y:1969,th:"Discourse",w:"Foucault's reply to Barthes: the author function as a way of sorting and policing discourse. Also names Marx and Freud as founders of discursivity.",r:["barthes-death","marx-capital","freud-dreams"]},
+{id:"deleuze-ao",s:7,t:"Anti-Oedipus",a:"Gilles Deleuze, Félix Guattari",y:1972,th:"Schizoanalysis",w:"Desire produces rather than lacks, and psychoanalysis tames it into the Oedipal triangle. Read Foucault's preface to the English edition first.",r:["freud-dreams","lacan-letter","marx-capital","nietzsche-gen"]},
+{id:"foucault-dp",s:7,t:"Discipline and Punish",a:"Michel Foucault",y:1975,th:"Discourse",w:"From public torture to the prison, with Bentham's panopticon as the model of a society that watches. Its opening chapter is one of the most famous in theory.",r:["nietzsche-gen"]},
+{id:"foucault-hs",s:7,t:"The History of Sexuality, Volume 1",a:"Michel Foucault",y:1976,th:"Biopolitics",w:"Against the repressive hypothesis: power produces sexuality rather than silencing it. The last part introduces biopower. Short, and essential for queer theory.",r:["freud-dreams","nietzsche-gen"]},
+{id:"deleuze-post",s:7,t:"Postscript on the Societies of Control",a:"Gilles Deleuze",y:1990,th:"Biopolitics",w:"Five pages updating Foucault: discipline gives way to continuous control by codes, scores and debt. Reads as if written about the platform economy.",r:["foucault-dp"]},
+
+{id:"beauvoir",s:8,t:"The Second Sex",a:"Simone de Beauvoir",y:1949,th:"Feminism",w:"One is not born a woman, one becomes one. Read the introduction and the opening of volume 2; the 2009 Borde and Malovany-Chevallier translation is the complete one.",r:["freud-dreams","marx-capital"]},
+{id:"mulvey",s:8,t:"Visual Pleasure and Narrative Cinema",a:"Laura Mulvey",y:1975,th:"Feminism",w:"Uses Freud and Lacan to show classic Hollywood built around the male gaze. One short essay that founded feminist film theory.",r:["freud-dreams","lacan-mirror"]},
+{id:"cixous",s:8,t:"The Laugh of the Medusa",a:"Hélène Cixous",y:1975,th:"Feminism",w:"A manifesto for écriture féminine, writing from the body. Read it aloud; its form is part of the argument.",r:["freud-dreams","lacan-letter"]},
+{id:"haraway",s:8,t:"A Cyborg Manifesto",a:"Donna Haraway",y:1985,th:"Feminism",w:"An ironic, technoscientific feminism that refuses the split between nature and culture. Now central to posthumanism and the study of technology.",r:["foucault-hs","marx-capital"]},
+{id:"butler",s:8,t:"Gender Trouble",a:"Judith Butler",y:1990,th:"Queer theory",w:"Gender is performative: made by repeated acts, not expressing an inner essence. Hard prose; the 1999 preface helps.",r:["beauvoir","foucault-hs","lacan-letter","kristeva","freud-dreams"]},
+{id:"sedgwick-closet",s:8,t:"Epistemology of the Closet",a:"Eve Kosofsky Sedgwick",y:1990,th:"Queer theory",w:"The homo/heterosexual definition shapes modern Western culture as a whole. Start with the axioms in the introduction.",r:["foucault-hs"]},
+
+{id:"fanon",s:9,t:"Black Skin, White Masks",a:"Frantz Fanon",y:1952,th:"Postcolonial",w:"Colonial racism as it is lived, through psychoanalysis and phenomenology. Read chapter 5, on the lived experience of the Black man.",r:["freud-dreams","lacan-mirror","marx-capital"]},
+{id:"said",s:9,t:"Orientalism",a:"Edward Said",y:1978,th:"Postcolonial",w:"Western knowledge of the Orient as a discourse of power, after Foucault and Gramsci. Founded postcolonial studies; the introduction carries the argument.",r:["foucault-dp","gramsci"]},
+{id:"spivak",s:9,t:"Can the Subaltern Speak?",a:"Gayatri Chakravorty Spivak",y:1988,th:"Postcolonial",w:"Western intellectuals, Foucault and Deleuze included, end up speaking for those they claim to let speak. Demanding but central.",r:["foucault-dp","deleuze-ao","derrida-gram","marx-capital","gramsci"]},
+{id:"gilroy",s:9,t:"The Black Atlantic",a:"Paul Gilroy",y:1993,th:"Race",w:"Black culture as transatlantic, made by crossing the ocean rather than by any one nation. Read chapter 1.",r:["hall","fanon"]},
+{id:"bhabha",s:9,t:"The Location of Culture",a:"Homi K. Bhabha",y:1994,th:"Postcolonial",w:"Hybridity, mimicry and the third space: colonial authority unsettled from within. Read the essay on mimicry.",r:["fanon","said","derrida-gram","lacan-mirror","freud-uncanny"]},
+
+{id:"debord",s:10,t:"The Society of the Spectacle",a:"Guy Debord",y:1967,th:"Marxism",w:"221 theses on social life mediated by images, the commodity's final form. The Situationist text behind May 1968.",r:["marx-capital","lukacs"]},
+{id:"lyotard",s:10,t:"The Postmodern Condition",a:"Jean-François Lyotard",y:1979,th:"Postmodernism",w:"Defines the postmodern as incredulity toward grand narratives. Written as a report on knowledge for the government of Quebec, and short.",r:[]},
+{id:"baudrillard",s:10,t:"Simulacra and Simulation",a:"Jean Baudrillard",y:1981,th:"Postmodernism",w:"Copies without originals; Disneyland exists to make us believe the rest is real. Read the first essay, on the precession of simulacra.",r:["debord","foucault-dp"]},
+{id:"jameson",s:10,t:"Postmodernism, or, The Cultural Logic of Late Capitalism",a:"Fredric Jameson",y:1984,th:"Marxism",w:"Postmodernism as the culture of a new stage of capitalism: pastiche, depthlessness, the waning of affect. The journal essay is much shorter than the 1991 book.",r:["lyotard","marx-capital","debord","lacan-letter","baudrillard"]},
+{id:"eagleton-illusions",s:10,t:"The Illusions of Postmodernism",a:"Terry Eagleton",y:1996,th:"Marxism",w:"A short, sharp polemic against postmodern theory from the left. Read it against Lyotard and Baudrillard and decide who wins.",r:["lyotard","jameson","baudrillard","marx-capital"]},
+
+{id:"laclau-mouffe",s:11,t:"Hegemony and Socialist Strategy",a:"Ernesto Laclau, Chantal Mouffe",y:1985,th:"Post-Marxism",w:"Gramsci's hegemony rebuilt with discourse theory: politics as building a 'we' out of different demands. The theory behind left populism.",r:["gramsci","althusser","lacan-letter","derrida-ssp","marx-capital"]},
+{id:"zizek-awry",s:11,t:"Looking Awry",a:"Slavoj Žižek",y:1991,th:"Psychoanalysis",w:"An introduction to Lacan through Hitchcock, film noir and Stephen King. The gentlest way into the hardest material on this list, so read it before the next one.",r:["lacan-mirror","lacan-letter","freud-uncanny"]},
+{id:"zizek-sublime",s:11,t:"The Sublime Object of Ideology",a:"Slavoj Žižek",y:1989,th:"Psychoanalysis",w:"Ideology lives in what we do, not what we believe, read through Lacan, Hegel and Marx. Žižek's first book in English and still his best.",r:["lacan-letter","marx-capital","althusser","laclau-mouffe","freud-dreams"]},
+{id:"badiou-ethics",s:11,t:"Ethics: An Essay on the Understanding of Evil",a:"Alain Badiou",y:1993,th:"Post-Marxism",w:"Against the ethics of human rights and the Other: ethics as fidelity to an event. Short, and the easiest Badiou.",r:["lacan-letter"]},
+
+{id:"agamben",s:12,t:"Homo Sacer: Sovereign Power and Bare Life",a:"Giorgio Agamben",y:1995,th:"Biopolitics",w:"The camp, not the city, as the model of modern politics. Takes Foucault's biopolitics and Benjamin's state of exception further.",r:["foucault-hs","benjamin-theses"]},
+{id:"sedgwick-paranoid",s:12,t:"Paranoid Reading and Reparative Reading",a:"Eve Kosofsky Sedgwick",y:1997,th:"Affect",w:"Theory's habit of exposure is one way of reading among several. Starts the turn away from suspicion; best read after a few dozen of the texts above.",r:["ricoeur","foucault-hs","sedgwick-closet"]},
+{id:"mbembe",s:12,t:"Necropolitics",a:"Achille Mbembe",y:2003,th:"Postcolonial",w:"Sovereignty as the power to decide who may live and who must die, from the plantation to the occupied territory. Joins Foucault and Fanon.",r:["foucault-hs","agamben","fanon"]},
+{id:"ranciere",s:12,t:"The Emancipated Spectator",a:"Jacques Rancière",y:2008,th:"Aesthetics",w:"Against the idea that spectators are passive and need critics to wake them. A challenge to Debord and to the demystifying habit of critique.",r:["debord","barthes-myth"]},
+{id:"fisher",s:12,t:"Capitalist Realism: Is There No Alternative?",a:"Mark Fisher",y:2009,th:"Marxism",w:"Why it is easier to imagine the end of the world than the end of capitalism. Under a hundred pages on depression, bureaucracy and pop culture after the 2008 crash.",r:["jameson","zizek-sublime","deleuze-post","badiou-ethics"]},
+{id:"berlant",s:12,t:"Cruel Optimism",a:"Lauren Berlant",y:2011,th:"Affect",w:"Attachment to the very thing that harms you: the good life as fantasy in precarious times. Read the introduction.",r:["sedgwick-paranoid","freud-dreams"]},
+{id:"felski",s:12,t:"The Limits of Critique",a:"Rita Felski",y:2015,th:"Hermeneutics",w:"Asks what suspicion has given literary studies and what it has cost. Goes back to Ricoeur's masters of suspicion, so the list ends where its second section began.",r:["ricoeur","sedgwick-paranoid","foucault-dp","barthes-myth"]}
+];
+D.forEach((d,i)=>{d.n=i+1;d.by=[]});
+const by=Object.fromEntries(D.map(d=>[d.id,d]));
+let ne=0;
+D.forEach(d=>d.r.forEach(x=>{if(by[x]){by[x].by.push(d.id);ne++}else console.warn("missing ref",d.id,x)}));
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $=i=>document.getElementById(i);
+const yr=d=>d.yd||d.y;
+const sur=d=>d.a.split(",")[0].trim().split(" ").pop();
+let read=new Set();
+try{read=new Set(JSON.parse(localStorage.getItem("ct-read-v1")||"[]"))}catch(e){}
+const save=()=>{try{localStorage.setItem("ct-read-v1",JSON.stringify([...read]))}catch(e){}};
+let sel="althusser", hov=null, q="";
+const hit=d=>!q||(d.t+" "+d.a+" "+d.th+" "+S[d.s]+" "+d.y).toLowerCase().includes(q);
+const svg=$("g"), cmp=$("compress");
+$("ecount").textContent=`${ne} links among these texts. Each line joins a text to an earlier one it draws on or argues with; bigger circles are taken up by more of them. Tap a circle to see its links.`;
+
+const wrap=(t,n)=>{const o=[];let c="";for(const w of t.split(" ")){if(c&&(c+" "+w).length>n){o.push(c);c=w}else c=c?c+" "+w:w}o.push(c);return o};
+function draw(){
+ const W=svg.clientWidth||800, nar=W<600, gut=W>=760, rh=nar?48:44, top=6, H=top+S.length*rh+34, G=gut?Math.min(230,W*.22):0;
+ svg.setAttribute("viewBox",`0 0 ${W} ${H}`);svg.setAttribute("height",H);
+ const L=G+16,R=W-20;let X,ticks=[],brks=[];
+ if(cmp.checked){
+  const ys=[...new Set(D.map(d=>d.y))].sort((a,b)=>a-b),ix=new Map(ys.map((y,i)=>[y,i]));
+  X=y=>L+ix.get(y)/(ys.length-1)*(R-L);
+  let last=-1e9;for(const y of ys){const x=X(y);if(x-last>=(nar?40:46)){ticks.push(y);last=x}}
+  ys.forEach((y,i)=>{if(i&&y-ys[i-1]>=8)brks.push((X(y)+X(ys[i-1]))/2)});
+ }else{
+  X=y=>L+(y-1860)/(2020-1860)*(R-L);
+  for(let y=1875;y<=2015;y+=nar?35:20)ticks.push(y);
+ }
+ const rad=d=>3+Math.sqrt(d.by.length)*(nar?1.8:2.2);
+ const P={};
+ S.forEach((s,i)=>{
+  const cy=top+i*rh+(gut?rh/2:rh*.66), placed=[];
+  D.filter(d=>d.s===i).sort((a,b)=>a.y-b.y).forEach(d=>{
+   const x=X(d.y),r=rad(d);let dy=0,k=0;
+   while(placed.some(p=>Math.abs(p.x-x)<p.r+r+1&&Math.abs(p.y-(cy+dy))<p.r+r+1)&&k<6){k++;dy=(k%2?-1:1)*Math.ceil(k/2)*7}
+   P[d.id]={x,y:cy+dy,r};placed.push(P[d.id]);
+  });
+ });
+ let h="";
+ S.forEach((s,i)=>{const y0=top+i*rh;h+=`<rect class="bd${i%2?" alt":""}" x="0" y="${y0}" width="${W}" height="${rh}" ${i%2?"":'style="fill:none"'}/>`;
+  if(gut){const ln=wrap(`${i+1}. ${s}`,Math.floor((G-12)/7.1));h+=`<text class="sl" x="12" y="${y0+rh/2-(ln.length-1)*8+4.5}">${ln.map((t,j)=>`<tspan x="12" dy="${j?16:0}">${esc(t)}</tspan>`).join("")}</text>`}
+  else h+=`<text class="sl" x="10" y="${y0+15}">${i+1}. ${esc(s)}</text>`});
+ if(gut)h+=`<line class="tk" x1="${G}" x2="${G}" y1="${top}" y2="${top+S.length*rh}"/>`;
+ const ax=top+S.length*rh;
+ ticks.forEach(y=>{h+=`<line class="tk" x1="${X(y)}" x2="${X(y)}" y1="${top}" y2="${ax+5}"/><text class="ax" x="${X(y)}" y="${ax+22}" text-anchor="middle">${y}</text>`});
+ brks.forEach(x=>{h+=`<path class="brk" d="M${x-5} ${ax+4}l4 -8M${x+1} ${ax+4}l4 -8"/>`});
+ D.forEach(d=>d.r.forEach(x=>{if(!P[x])return;const a=P[x],b=P[d.id],m=(a.x+b.x)/2;
+  h+=`<path class="e" data-a="${x}" data-b="${d.id}" d="M${a.x.toFixed(1)} ${a.y.toFixed(1)}C${m.toFixed(1)} ${a.y.toFixed(1)} ${m.toFixed(1)} ${b.y.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}"/>`}));
+ [...D].sort((a,b)=>b.by.length-a.by.length).forEach(d=>{const p=P[d.id];
+  h+=`<circle data-id="${d.id}" cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="${p.r.toFixed(1)}" tabindex="0" role="button" aria-label="${esc(d.a+", "+d.t+", "+yr(d))}"><title>${esc(d.a+" · "+d.t+" · "+yr(d))}</title></circle>`});
+ const big=[...D].sort((a,b)=>b.by.length-a.by.length).slice(0,nar?4:7);
+ big.forEach(d=>{const p=P[d.id];const right=p.x<W-90;h+=`<text class="nl" x="${(right?p.x+p.r+4:p.x-p.r-4).toFixed(1)}" y="${(p.y+4.5).toFixed(1)}" text-anchor="${right?"start":"end"}">${esc(sur(d))}</text>`});
+ svg.innerHTML=h;
+ paint();
+}
+function paint(){
+ const f=hov||sel, on=new Set([f,...(by[f]?.r||[]),...(by[f]?.by||[])]);
+ svg.classList.toggle("f",!!f);
+ svg.querySelectorAll("path.e").forEach(p=>p.classList.toggle("on",p.dataset.a===f||p.dataset.b===f));
+ svg.querySelectorAll("circle").forEach(c=>{const id=c.dataset.id;c.classList.toggle("on",on.has(id));c.classList.toggle("me",id===f);c.classList.toggle("rd",read.has(id));c.classList.toggle("qo",!hit(by[id]))});
+}
+const chip=id=>{const d=by[id];return `<button class="chip" data-go="${d.id}">${esc(sur(d))}, ${esc(d.t.length>34?d.t.slice(0,32)+"…":d.t)} · ${esc(yr(d))}</button>`};
+function panel(){
+ const d=by[sel];
+ const src=d.r.filter(x=>by[x]).map(x=>by[x]).sort((a,b)=>a.y-b.y), out=d.by.map(x=>by[x]).sort((a,b)=>a.y-b.y);
+ $("pn").innerHTML=`<div><div class="k">Step ${d.n} · ${esc(S[d.s])} · ${esc(d.th)}</div><h2>${esc(d.t)}</h2><div class="au">${esc(d.a)} · ${esc(yr(d))}</div><p>${esc(d.w)}</p>
+ <div class="acts"><label class="ck" for="pck"><input type="checkbox" id="pck" ${read.has(d.id)?"checked":""}> I have read this</label><button class="btn" id="goto">Show in the list</button></div></div>
+ <div><h3>Draws on ${src.length?`(${src.length})`:""}</h3>${src.length?`<div class="chips">${src.map(x=>chip(x.id)).join("")}</div>`:`<p class="none">Nothing earlier on this list. It is one of the roots.</p>`}
+ <h3>Taken up by ${out.length?`(${out.length})`:""}</h3>${out.length?`<div class="chips">${out.map(x=>chip(x.id)).join("")}</div>`:`<p class="none">Nothing later on this list, yet.</p>`}</div>`;
+}
+function list(){
+ let h=`<div class="row hd"><span></span><span>Text</span><span>Year</span><span>Step</span><span>Theme</span><span>Why read it</span></div>`;
+ S.forEach((s,i)=>{const ds=D.filter(d=>d.s===i);
+  h+=`<details open id="sec-${i}"><summary>${i+1}. ${esc(s)} <small>${ds.length}</small></summary>`+ds.map(d=>`<div class="row${read.has(d.id)?" done":""}" id="r-${d.id}"><input type="checkbox" id="c-${d.id}" data-id="${d.id}" aria-label="Mark ${esc(d.t)} as read" ${read.has(d.id)?"checked":""}><div class="tt"><button class="ti" data-sel="${d.id}">${esc(d.t)}</button><div class="au">${esc(d.a)}</div></div><div class="yr">${esc(yr(d))}</div><div class="st">${d.n}</div><div class="th">${esc(d.th)}</div><div class="mt">${esc(yr(d))} · step ${d.n} · ${esc(d.th)}</div><p class="why">${esc(d.w)}</p></div>`).join("")+`</details>`});
+ $("tbl").innerHTML=h;
+}
+function prog(){const n=D.filter(d=>read.has(d.id)).length;$("prog").textContent=`${n} of ${D.length} read`;$("pbar").style.width=(n/D.length*100)+"%"}
+function setRead(id,v){v?read.add(id):read.delete(id);save();prog();paint();
+ const c=$("c-"+id);if(c)c.checked=v;$("r-"+id)?.classList.toggle("done",v);
+ if(id===sel&&$("pck"))$("pck").checked=v}
+function select(id){sel=id;paint();panel();document.querySelectorAll(".row.hl").forEach(r=>r.classList.remove("hl"));$("r-"+id)?.classList.add("hl")}
+function filter(){
+ q=$("q").value.trim().toLowerCase();
+ S.forEach((s,i)=>{let any=false;D.filter(d=>d.s===i).forEach(d=>{const m=hit(d);any=any||m;$("r-"+d.id).classList.toggle("x",!m)});$("sec-"+i).classList.toggle("x",!any)});
+ paint();
+}
+const smooth=()=>matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth";
+svg.addEventListener("click",e=>{const c=e.target.closest("circle");if(c)select(c.dataset.id)});
+svg.addEventListener("keydown",e=>{const c=e.target.closest("circle");if(c&&(e.key==="Enter"||e.key===" ")){e.preventDefault();select(c.dataset.id)}});
+svg.addEventListener("pointerover",e=>{const c=e.target.closest("circle");if(c&&e.pointerType==="mouse"){hov=c.dataset.id;paint()}});
+svg.addEventListener("pointerout",e=>{if(e.target.closest("circle")&&hov){hov=null;paint()}});
+$("pn").addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)select(g.dataset.go);
+ if(e.target.id==="goto"){const r=$("r-"+sel);r.closest("details").open=true;r.scrollIntoView({behavior:smooth(),block:"center"})}});
+$("pn").addEventListener("change",e=>{if(e.target.id==="pck")setRead(sel,e.target.checked)});
+$("tbl").addEventListener("change",e=>{const id=e.target.dataset.id;if(id)setRead(id,e.target.checked)});
+$("tbl").addEventListener("click",e=>{const b=e.target.closest("[data-sel]");if(b){select(b.dataset.sel);$("map").scrollIntoView({behavior:smooth(),block:"start"})}});
+$("q").addEventListener("input",filter);
+cmp.addEventListener("change",draw);
+addEventListener("claude:export",e=>e.detail.setRows("#tbl",D.map(d=>({"Step":String(d.n),"Section":S[d.s],"Title":d.t,"Author":d.a,"Year":String(yr(d)),"Theme":d.th,"Why read it":d.w,"Draws on":d.r.map(x=>by[x]?.t).filter(Boolean).join("; "),"Read":read.has(d.id)?"yes":"no"}))));
+list();prog();panel();filter();
+const ro=new ResizeObserver(draw);ro.observe(svg);
+draw();select(sel);
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#q').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
